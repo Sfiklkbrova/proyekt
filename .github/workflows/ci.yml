@@ -1,0 +1,28 @@
+name: React CI
+
+on:
+  push:
+    branches: [ "main" ]
+
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Repo-nu yüklə
+        uses: actions/checkout@v4
+
+      - name: Node versiya quraşdır
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: NPM paketləri quraşdır
+        run: npm install
+
+      - name: React build et
+        run: npm run build
+
+      - name: Testləri işə sal (əgər varsa)
+        run: npm test --if-present
